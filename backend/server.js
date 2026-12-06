@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 const file = path.join(__dirname, "data", "parkingData.json");
 
 app.use(cors());
@@ -180,5 +180,5 @@ app.post("/api/vehicles/:id/exit", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Backend running at http://localhost:${PORT}`);
+  console.log(`Backend running on port ${PORT}`);
 });
