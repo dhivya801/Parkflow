@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import api from "./api";
-
 function Vehicles() {
   const [vehicles, setVehicles] = useState([]);
   const [form, setForm] = useState({
@@ -13,7 +12,6 @@ function Vehicles() {
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
   const [loading, setLoading] = useState(false);
-
   const loadVehicles = async () => {
     try {
       const res = await api.get("/vehicles");
@@ -23,15 +21,12 @@ function Vehicles() {
       setIsError(true);
     }
   };
-
   useEffect(() => {
     loadVehicles();
   }, []);
-
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -74,7 +69,7 @@ function Vehicles() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">PARKING OPERATIONS</p>
+          
           <h2>Vehicle Management</h2>
           <p>Register vehicles and manage parking fees.</p>
         </div>
@@ -165,7 +160,7 @@ function Vehicles() {
                 <th>Slot</th>
                 <th>Entry Time</th>
                 <th>Status</th>
-                <th>Parking Fee</th>
+                
                 <th>Action</th>
               </tr>
             </thead>
@@ -202,15 +197,7 @@ function Vehicles() {
                       </span>
                     </td>
 
-                    <td>
-                      <strong className={
-                        vehicle.status === "Parked" ? "amber" : "green"
-                      }>
-                        {vehicle.status === "Parked"
-                          ? "Pending"
-                          : `₹${Number(vehicle.fee || 0)}`}
-                      </strong>
-                    </td>
+                   
 
                     <td>
                       {vehicle.status === "Parked" ? (

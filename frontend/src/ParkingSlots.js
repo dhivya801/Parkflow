@@ -5,24 +5,20 @@ import api from "./api";
 function ParkingSlots() {
   const [slots, setSlots] = useState([]);
   const [error, setError] = useState("");
-
   useEffect(() => {
     api.get("/slots")
       .then(res => setSlots(res.data))
       .catch(() => setError("Unable to load parking slots."));
   }, []);
-
   const occupied = slots.filter(
     slot => slot.status === "Occupied"
   ).length;
-
   return (
     <div>
       <div className="page-heading">
         <div>
           <p className="eyebrow">SPACE MANAGEMENT</p>
-          <h2>Parking Slots</h2>
-          <p>Green = available, Red = occupied</p>
+          
         </div>
         <p>{slots.length - occupied} available · {occupied} occupied</p>
       </div>
